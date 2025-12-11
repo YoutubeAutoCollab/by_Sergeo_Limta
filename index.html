@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Auto-Collab — La Réussite Collective par l'IA</title>
+    <meta name="description" content="Rejoignez le collectif YouTube Auto-Collab. Un système unique où créateurs et IA s'unissent pour monétiser des chaînes rapidement.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B0C15',
+                            purple: '#6D28D9',
+                            blue: '#3B82F6',
+                            accent: '#06b6d4'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styles */
+        body {
+            background-color: #0B0C15;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0C15;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4B5563;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6D28D9;
+        }
+
+        /* Animation Utilities */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 100ms; }
+        .stagger-2 { transition-delay: 200ms; }
+        .stagger-3 { transition-delay: 300ms; }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-strong {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Background */
+        .hero-bg {
+            background: radial-gradient(circle at 50% 50%, rgba(109, 40, 217, 0.15) 0%, rgba(11, 12, 21, 0) 50%);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-strong transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <i class="ph-bold ph-play text-white text-lg"></i>
+                    </div>
+                    <span class="font-heading font-bold text-xl tracking-tight text-white">Auto-Collab</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#concept" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Concept</a>
+                    <a href="#process" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Processus</a>
+                    <a href="#benefits" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Avantages</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="#join" class="px-5 py-2.5 rounded-full bg-white text-brand-dark font-semibold hover:bg-gray-100 transition-all text-sm">
+                        Rejoindre
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0B0C15] border-b border-gray-800 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#concept" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-md">Concept</a>
+                <a href="#process" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-md">Processus</a>
+                <a href="#benefits" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-md">Avantages</a>
+                <a href="#join" class="block px-3 py-2 text-base font-medium text-blue-400 font-bold">Postuler maintenant</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden hero-bg">
+        <!-- Abstract Background Elements -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-xs font-semibold mb-6 reveal">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
+                </span>
+                Recrutement ouvert : Session Hiver 2025
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-heading font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-gray-400 mb-6 leading-tight reveal stagger-1">
+                La nouvelle manière intelligente<br> de réussir sur YouTube
+            </h1>
+
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 reveal stagger-2">
+                Un système collaboratif où plusieurs créateurs unissent leurs forces pour monétiser rapidement des chaînes grâce à la puissance de l'IA.
+            </p>
+
+            <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center reveal stagger-3">
+                <a href="#join" class="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full text-white font-bold text-lg shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-all overflow-hidden">
+                    <span class="relative z-10 flex items-center gap-2">
+                        Rejoindre l'aventure
+                        <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </a>
+                <a href="#process" class="px-8 py-4 rounded-full border border-gray-700 hover:border-gray-500 text-gray-300 hover:text-white font-medium text-lg transition-all backdrop-blur-sm">
+                    Comment ça marche ?
+                </a>
+            </div>
+
+            <!-- Stats Preview -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-gray-800 pt-8 max-w-4xl mx-auto reveal stagger-3">
+                <div>
+                    <div class="text-3xl font-heading font-bold text-white">4000h</div>
+                    <div class="text-sm text-gray-500">Watchtime cible</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-heading font-bold text-white">1000+</div>
+                    <div class="text-sm text-gray-500">Abonnés garantis</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-heading font-bold text-white">10x</div>
+                    <div class="text-sm text-gray-500">Plus rapide</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-heading font-bold text-white">IA</div>
+                    <div class="text-sm text-gray-500">Contenu Automatisé</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Concept Section -->
+    <section id="concept" class="py-24 bg-[#0B0C15] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-4">Qu'est-ce que YouTube Auto-Collab ?</h2>
+                <div class="h-1 w-20 bg-blue-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass p-8 rounded-2xl hover:bg-white/5 transition-colors reveal stagger-1 border-t-2 border-transparent hover:border-purple-500">
+                    <div class="w-14 h-14 bg-purple-900/30 rounded-xl flex items-center justify-center mb-6 text-purple-400">
+                        <i class="ph-duotone ph-users-three text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Force Collective</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Fini l'isolement. Vous rejoignez un groupe soudé. Chaque membre contribue à la croissance des chaînes des autres via un système de rotation intelligent.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass p-8 rounded-2xl hover:bg-white/5 transition-colors reveal stagger-2 border-t-2 border-transparent hover:border-blue-500">
+                    <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center mb-6 text-blue-400">
+                        <i class="ph-duotone ph-robot text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Propulsé par l'IA</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Nous fournissons les scripts, les outils de voix off IA et de montage automatisé. Produisez du contenu viral de haute qualité en une fraction du temps.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass p-8 rounded-2xl hover:bg-white/5 transition-colors reveal stagger-3 border-t-2 border-transparent hover:border-cyan-500">
+                    <div class="w-14 h-14 bg-cyan-900/30 rounded-xl flex items-center justify-center mb-6 text-cyan-400">
+                        <i class="ph-duotone ph-chart-line-up text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Monétisation Accélérée</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        L'objectif est clair : atteindre les seuils de monétisation YouTube (1k abonnés, 4k heures) pour chaque membre du groupe, l'un après l'autre.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Section (Problem/Solution) -->
+    <section class="py-20 border-y border-gray-800 bg-[#0E101B]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-6">
+                        Pourquoi échouer seul quand on peut <span class="text-blue-500">réussir ensemble</span> ?
+                    </h2>
+                    <p class="text-gray-400 mb-8 text-lg">
+                        95% des chaînes YouTube ne dépassent jamais les 1000 abonnés. La raison ? L'épuisement, l'algorithme impitoyable et la complexité technique.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <i class="ph-fill ph-x-circle text-red-500 text-xl"></i>
+                            <span class="text-gray-300">Seul : 6 à 12 mois pour monétiser (incertain)</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="ph-fill ph-x-circle text-red-500 text-xl"></i>
+                            <span class="text-gray-300">Seul : Coût élevé des outils et formation</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-green-500/10 p-3 rounded-lg border border-green-500/20">
+                            <i class="ph-fill ph-check-circle text-green-500 text-xl"></i>
+                            <span class="text-white font-semibold">Auto-Collab : Monétisation rapide et garantie par le groupe</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative reveal stagger-2">
+                    <!-- Graphic/Illustration -->
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/20 border border-gray-700 bg-gray-900 aspect-video flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-purple-600/20"></div>
+                        
+                        <!-- Graph Animation -->
+                        <div class="relative z-10 w-3/4 h-1/2 flex items-end justify-between gap-2">
+                            <div class="w-1/6 bg-gray-700 rounded-t-md h-[20%] transition-all duration-1000 group-hover:h-[30%]"></div>
+                            <div class="w-1/6 bg-gray-600 rounded-t-md h-[30%]"></div>
+                            <div class="w-1/6 bg-gray-500 rounded-t-md h-[25%]"></div>
+                            <!-- Viral spike -->
+                            <div class="w-1/6 bg-gradient-to-t from-blue-600 to-purple-500 rounded-t-md h-[85%] shadow-[0_0_15px_rgba(59,130,246,0.5)] relative">
+                                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-black text-xs font-bold px-2 py-1 rounded">Auto-Collab</div>
+                            </div>
+                            <div class="w-1/6 bg-purple-600 rounded-t-md h-[95%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progressive Process Section -->
+    <section id="process" class="py-24 bg-[#0B0C15]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 reveal">
+                <span class="text-blue-500 font-semibold tracking-wider uppercase text-sm">Workflow</span>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold text-white mt-2">Comment ça fonctionne ?</h2>
+            </div>
+
+            <div class="relative">
+                <!-- Vertical Line -->
+                <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gray-800 hidden md:block"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 mb-16 md:mb-24 grid md:grid-cols-2 gap-8 items-center reveal">
+                    <div class="md:text-right md:pr-12 order-2 md:order-1">
+                        <h3 class="text-2xl font-bold text-white mb-2">1. Sélection & Onboarding</h3>
+                        <p class="text-gray-400">Nous recrutons une cohorte limitée de membres motivés. Analyse du profil, signature de la charte d'engagement et intégration au Discord privé.</p>
+                    </div>
+                    <div class="order-1 md:order-2 flex md:justify-start">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 border-4 border-[#0B0C15] flex items-center justify-center text-white font-bold text-xl shadow-[0_0_20px_rgba(37,99,235,0.5)] z-20 absolute left-4 md:left-1/2 md:-translate-x-1/2">1</div>
+                        <div class="ml-16 md:ml-12 w-full glass p-6 rounded-xl border border-gray-700">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i class="ph-fill ph-clipboard-text text-blue-400"></i>
+                                <span class="text-sm font-mono text-gray-300">status: recruiting...</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-500 w-3/4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 mb-16 md:mb-24 grid md:grid-cols-2 gap-8 items-center reveal">
+                    <div class="order-2 md:order-2 md:pl-12">
+                        <h3 class="text-2xl font-bold text-white mb-2">2. Formation & Stratégie IA</h3>
+                        <p class="text-gray-400">Accès immédiat à notre suite d'outils. Vous apprenez à générer des scripts, cloner des voix et monter des vidéos dynamiques sans montrer votre visage.</p>
+                    </div>
+                    <div class="order-1 md:order-1 flex md:justify-end">
+                        <div class="w-12 h-12 rounded-full bg-purple-600 border-4 border-[#0B0C15] flex items-center justify-center text-white font-bold text-xl shadow-[0_0_20px_rgba(147,51,234,0.5)] z-20 absolute left-4 md:left-1/2 md:-translate-x-1/2">2</div>
+                        <div class="ml-16 md:mr-12 w-full glass p-6 rounded-xl border border-gray-700">
+                             <div class="flex gap-2">
+                                <span class="px-2 py-1 bg-gray-800 rounded text-xs text-gray-300">ChatGPT</span>
+                                <span class="px-2 py-1 bg-gray-800 rounded text-xs text-gray-300">MidJourney</span>
+                                <span class="px-2 py-1 bg-gray-800 rounded text-xs text-gray-300">ElevenLabs</span>
+                             </div>
+                             <div class="mt-3 text-sm text-gray-400">"Génère un script YouTube viral sur..."</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 mb-16 md:mb-24 grid md:grid-cols-2 gap-8 items-center reveal">
+                    <div class="md:text-right md:pr-12 order-2 md:order-1">
+                        <h3 class="text-2xl font-bold text-white mb-2">3. Rotation & Boost Collaboratif</h3>
+                        <p class="text-gray-400">Le cœur du système. Chaque semaine, le groupe concentre son attention (vues, likes, commentaires, watchtime) sur les chaînes cibles pour déclencher l'algorithme.</p>
+                    </div>
+                    <div class="order-1 md:order-2 flex md:justify-start">
+                        <div class="w-12 h-12 rounded-full bg-cyan-500 border-4 border-[#0B0C15] flex items-center justify-center text-white font-bold text-xl shadow-[0_0_20px_rgba(6,182,212,0.5)] z-20 absolute left-4 md:left-1/2 md:-translate-x-1/2">3</div>
+                        <div class="ml-16 md:ml-12 w-full glass p-6 rounded-xl border border-gray-700 flex items-center justify-around">
+                            <i class="ph-duotone ph-arrows-clockwise text-4xl text-cyan-400 animate-spin-slow"></i>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-white">X10</div>
+                                <div class="text-xs text-gray-500">Boost Engagement</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative z-10 grid md:grid-cols-2 gap-8 items-center reveal">
+                    <div class="order-2 md:order-2 md:pl-12">
+                        <h3 class="text-2xl font-bold text-white mb-2">4. Monétisation & Scale</h3>
+                        <p class="text-gray-400">Votre chaîne est monétisée. Vous percevez vos premiers revenus AdSense. L'agence vous propose ensuite de vendre la chaîne ou de la faire croître davantage.</p>
+                    </div>
+                    <div class="order-1 md:order-1 flex md:justify-end">
+                        <div class="w-12 h-12 rounded-full bg-green-500 border-4 border-[#0B0C15] flex items-center justify-center text-white font-bold text-xl shadow-[0_0_20px_rgba(34,197,94,0.5)] z-20 absolute left-4 md:left-1/2 md:-translate-x-1/2">4</div>
+                         <div class="ml-16 md:mr-12 w-full glass p-6 rounded-xl border border-green-900/50 bg-green-900/10">
+                            <div class="flex items-center justify-between">
+                                <span class="text-green-400 font-semibold">Revenus estimés</span>
+                                <span class="text-white font-bold text-xl">$1,240.50</span>
+                            </div>
+                            <div class="mt-2 text-xs text-green-300 flex items-center gap-1">
+                                <i class="ph-fill ph-trend-up"></i> +124% ce mois
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-24 bg-[#0E101B]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white">Pourquoi nous rejoindre ?</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Benefit 1 -->
+                <div class="group p-6 rounded-2xl bg-[#0B0C15] border border-gray-800 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1 reveal stagger-1">
+                    <i class="ph-duotone ph-shield-check text-4xl text-blue-500 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-lg font-bold text-white mb-2">Zéro Risque Technique</h3>
+                    <p class="text-sm text-gray-400">Nous fournissons les templates, les prompts et la méthodologie. Pas besoin d'être un expert en montage.</p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="group p-6 rounded-2xl bg-[#0B0C15] border border-gray-800 hover:border-purple-500/50 transition-all duration-300 hover:-translate-y-1 reveal stagger-2">
+                    <i class="ph-duotone ph-users text-4xl text-purple-500 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-lg font-bold text-white mb-2">Communauté Privée</h3>
+                    <p class="text-sm text-gray-400">Accès à un Discord exclusif d'entrepreneurs et créateurs. Networkez et progressez ensemble.</p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="group p-6 rounded-2xl bg-[#0B0C15] border border-gray-800 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1 reveal stagger-3">
+                    <i class="ph-duotone ph-lightning text-4xl text-cyan-500 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-lg font-bold text-white mb-2">Vitesse Grand V</h3>
+                    <p class="text-sm text-gray-400">Ce qui prend 1 an seul prend 3 mois avec Auto-Collab grâce à l'effet de levier du groupe.</p>
+                </div>
+                
+                 <!-- Benefit 4 -->
+                 <div class="group p-6 rounded-2xl bg-[#0B0C15] border border-gray-800 hover:border-pink-500/50 transition-all duration-300 hover:-translate-y-1 reveal stagger-1">
+                    <i class="ph-duotone ph-brain text-4xl text-pink-500 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-lg font-bold text-white mb-2">Formation Continue</h3>
+                    <p class="text-sm text-gray-400">Le monde de l'IA change vite. Nous mettons à jour les stratégies chaque semaine.</p>
+                </div>
+
+                <!-- Benefit 5 -->
+                <div class="group p-6 rounded-2xl bg-[#0B0C15] border border-gray-800 hover:border-yellow-500/50 transition-all duration-300 hover:-translate-y-1 reveal stagger-2">
+                    <i class="ph-duotone ph-handshake text-4xl text-yellow-500 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-lg font-bold text-white mb-2">Équité Totale</h3>
+                    <p class="text-sm text-gray-400">Système transparent de rotation. Tout le monde donne, tout le monde reçoit. Pas de favoritisme.</p>
+                </div>
+
+                <!-- Benefit 6 -->
+                <div class="group p-6 rounded-2xl bg-[#0B0C15] border border-gray-800 hover:border-green-500/50 transition-all duration-300 hover:-translate-y-1 reveal stagger-3">
+                    <i class="ph-duotone ph-currency-dollar text-4xl text-green-500 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-lg font-bold text-white mb-2">Sortie Lucrative</h3>
+                    <p class="text-sm text-gray-400">Possibilité de revendre votre chaîne monétisée via notre réseau de partenaires à un prix premium.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof/Credibility -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-blue-900/5 -skew-y-3 transform origin-left"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-2xl font-bold text-white">Résultats de la Cohorte Alpha</h2>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-[#1a1c2e] p-6 rounded-xl max-w-sm border border-gray-700 reveal stagger-1">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-600 overflow-hidden flex items-center justify-center">
+                            <span class="text-white font-bold">JD</span>
+                        </div>
+                        <div>
+                            <div class="text-white font-bold">Julien D.</div>
+                            <div class="text-xs text-blue-400">Membre depuis 2 mois</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">"J'ai essayé de lancer 3 chaînes seul, échec total. Avec Auto-Collab, ma chaîne 'HistoryFacts' a été monétisée en 45 jours. L'entraide est dingue."</p>
+                </div>
+
+                 <!-- Testimonial 2 -->
+                 <div class="bg-[#1a1c2e] p-6 rounded-xl max-w-sm border border-gray-700 reveal stagger-2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-600 overflow-hidden flex items-center justify-center">
+                             <span class="text-white font-bold">SM</span>
+                        </div>
+                        <div>
+                            <div class="text-white font-bold">Sarah M.</div>
+                            <div class="text-xs text-blue-400">Membre depuis 3 mois</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">"Les outils IA fournis changent la donne. Je produis une vidéo pro en 1h. Le groupe s'occupe de booster le démarrage. C'est magique."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="join" class="py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0B0C15] to-blue-900/20"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <div class="glass p-10 md:p-16 rounded-3xl border border-white/10 shadow-2xl reveal">
+                <h2 class="text-4xl md:text-5xl font-heading font-extrabold text-white mb-6">
+                    Prêt à intégrer <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Auto-Collab</span> ?
+                </h2>
+                <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                    Les places sont limitées pour maintenir la qualité du groupe. Ne manquez pas la prochaine vague de monétisation.
+                </p>
+
+                <form class="max-w-md mx-auto space-y-4" onsubmit="event.preventDefault(); alert('Candidature simulée envoyée !');">
+                    <input type="email" placeholder="Votre adresse email" class="w-full px-5 py-4 bg-[#0B0C15] border border-gray-700 rounded-xl text-white focus:outline-none focus:border-blue-500 transition-colors" required>
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-lg rounded-xl shadow-lg hover:shadow-blue-500/30 transition-all transform hover:-translate-y-1">
+                        Postuler maintenant
+                    </button>
+                    <p class="text-xs text-gray-500 mt-4">Aucun paiement requis pour postuler. Sélection sur dossier.</p>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#05060a] border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-gradient-to-br from-blue-500 to-purple-600 rounded flex items-center justify-center">
+                    <i class="ph-bold ph-play text-white text-xs"></i>
+                </div>
+                <span class="font-heading font-bold text-lg text-white">YouTube Auto-Collab</span>
+            </div>
+            
+            <div class="text-gray-500 text-sm">
+                &copy; 2025 Auto-Collab Agency. Tous droits réservés.
+            </div>
+
+            <div class="flex gap-6">
+                <a href="#" class="text-gray-500 hover:text-white transition-colors"><i class="ph-fill ph-twitter-logo text-xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors"><i class="ph-fill ph-discord-logo text-xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors"><i class="ph-fill ph-instagram-logo text-xl"></i></a>
+            </div>
+        </div>
+        <div class="text-center mt-8 text-xs text-gray-700">
+            <a href="#" class="hover:text-gray-500 mx-2">Mentions Légales</a> • 
+            <a href="#" class="hover:text-gray-500 mx-2">Politique de Confidentialité</a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Reveal on Scroll Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar Blur effect on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');a
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
